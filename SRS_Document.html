@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Software Requirements Specification (SRS) - Retail Inventory Management System</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 15mm 20mm 15mm;
+      @bottom-right {
+        content: counter(page);
+      }
+    }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #222;
+      background-color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .header-box {
+      text-align: center;
+      border-bottom: 2px solid #1a365d;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .header-box h2 {
+      margin: 0 0 4px 0;
+      font-size: 13pt;
+      color: #2b6cb0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-box h1 {
+      margin: 6px 0;
+      font-size: 17pt;
+      color: #1a365d;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+    .header-box .meta-subtitle {
+      font-size: 11pt;
+      font-weight: 600;
+      color: #4a5568;
+    }
+    .header-box .meta-compliance {
+      font-size: 9.5pt;
+      font-weight: bold;
+      color: #2c5282;
+      background: #ebf8ff;
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-top: 6px;
+    }
+    .submission-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      border: 1px solid #cbd5e0;
+    }
+    .submission-grid td {
+      width: 50%;
+      vertical-align: top;
+      padding: 10px 14px;
+      font-size: 10pt;
+      background-color: #f7fafc;
+      border: 1px solid #cbd5e0;
+    }
+    .submission-grid td strong {
+      color: #1a202c;
+    }
+    .revision-box {
+      margin-bottom: 22px;
+    }
+    .guidance-alert {
+      background-color: #edf2f7;
+      border-left: 4px solid #3182ce;
+      padding: 8px 12px;
+      font-size: 9.5pt;
+      color: #2d3748;
+      font-style: italic;
+      margin-top: 8px;
+      margin-bottom: 15px;
+    }
+    h2.section-title {
+      font-size: 13pt;
+      color: #1a365d;
+      border-bottom: 1.5px solid #2b6cb0;
+      padding-bottom: 4px;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h3.sub-section-title {
+      font-size: 11pt;
+      color: #2c5282;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    p, ul {
+      margin-top: 4px;
+      margin-bottom: 10px;
+      text-align: justify;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 9.5pt;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid #cbd5e0;
+      padding: 6px 9px;
+      text-align: left;
+    }
+    table.data-table th {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      font-weight: 700;
+    }
+    table.data-table tr:nth-child(even) {
+      background-color: #f7fafc;
+    }
+    pre.diagram {
+      background-color: #1a202c;
+      color: #edf2f7;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 8pt;
+      padding: 10px;
+      border-radius: 4px;
+      line-height: 1.25;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .sign-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    .sign-table td {
+      width: 33.33%;
+      border: 1px solid #a0aec0;
+      padding: 12px;
+      height: 65px;
+      vertical-align: top;
+      font-size: 9.5pt;
+      background: #fafafa;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-box">
+    <h2>Department of Computer Science & Engineering</h2>
+    <h2>&lt;Name of Institute / University, City&gt;</h2>
+    <h1>SOFTWARE REQUIREMENTS SPECIFICATION (SRS)</h1>
+    <div class="meta-subtitle">Project Title: Retail Inventory Management System (P_022)</div>
+    <div class="meta-compliance">Standard Academic Compliance: IEEE Std 830-1998</div>
+  </div>
+
+  <table class="submission-grid">
+    <tr>
+      <td>
+        <strong>SUBMITTED BY:</strong><br>
+        <strong>1. Tarun Kumar Gangwar (Roll No: 2400320101177)</strong><br>
+        Degree: Bachelor of Technology (B.Tech)<br>
+        Department: Computer Science & Engineering<br>
+        Academic Year: 2026 - 2027
+      </td>
+      <td>
+        <strong>UNDER THE GUIDANCE OF:</strong><br>
+        <strong>Prof. / Dr. &lt;Supervisor Name&gt;</strong><br>
+        &lt;Designation / Title&gt;<br>
+        Department of Computer Science & Engg.<br>
+        Status: 3rd Year Project Specification<br>
+        Date of Submission: 30-Sep-2026
+      </td>
+    </tr>
+  </table>
+
+  <div class="revision-box">
+    <h3 class="sub-section-title">Document Revision & Approval History</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Version</th>
+          <th>Date</th>
+          <th>Description / Major Changes</th>
+          <th>Prepared By</th>
+          <th>Reviewed By</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0.1</td>
+          <td>15-Sep-2026</td>
+          <td>Initial Draft & Scope Definition</td>
+          <td>Tarun Kumar Gangwar</td>
+          <td>Project Guide</td>
+        </tr>
+        <tr>
+          <td>1.0</td>
+          <td>30-Sep-2026</td>
+          <td>Final 3rd Year Mid-Term SRS Baseline</td>
+          <td>Tarun Kumar Gangwar</td>
+          <td>HOD / Committee</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="guidance-alert">
+      <strong>Guidance Note:</strong> This Software Requirements Specification document conforms to the IEEE 830-1998 standard recommended practice. All sections are strictly designed for 3rd-year university lab evaluation, project reviews, and system design baselines.
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 class="section-title">1. Introduction</h2>
+
+  <h3 class="sub-section-title">1.1 Purpose</h3>
+  <p>The purpose of this Software Requirements Specification (SRS) document is to provide a complete, clear, and unambiguous definition of the functionality, external interfaces, performance targets, and constraints of the proposed system: <strong>'Retail Inventory Management System'</strong>. This specification serves as a binding reference agreement between student developers, project evaluators, academic supervisors, and prospective end users during the 3rd-year engineering curriculum.</p>
+
+  <h3 class="sub-section-title">1.2 Scope of the System</h3>
+  <p>The proposed application is designed to solve <strong>manual stock discrepancies, unmonitored multi-warehouse inventory levels, stockouts, delayed inter-branch transfers, and lack of real-time auditability in retail chains</strong> by delivering an end-to-end automated platform. Key boundary guidelines include:</p>
+  <ul>
+    <li><strong>In-Scope Capabilities:</strong> Centralized multi-warehouse stock tracking, user authentication and Role-Based Access Control (RBAC: Admin, Manager, Staff), product SKU and dynamic category cataloging, automated stock-in/stock-out transactions, atomic multi-warehouse inventory transfers with ACID rollback guarantees, automated low-stock detection, and an analytical KPI & Chart.js visual dashboard.</li>
+    <li><strong>Out-of-Scope Boundaries:</strong> Hardware barcode scanner device fabrication (standard camera/keyboard-wedge software scanning supported), direct enterprise ERP integrations with legacy SAP/Oracle systems, and commercial credit card payment gateways (mock internal billing sandbox mode utilized).</li>
+    <li><strong>Expected Benefits:</strong> Reduction of operational turnaround time by 60%, improved audit accuracy, elimination of redundant manual logging, prevention of dead stock/stockouts, and immediate accessibility across devices via web-based responsive architecture.</li>
+  </ul>
+
+  <h3 class="sub-section-title">1.3 Definitions, Acronyms, and Abbreviations</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 20%;">Category</th>
+        <th style="width: 25%;">Term / Acronym</th>
+        <th>Definition / Standard Context</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Standard</td>
+        <td><strong>SRS</strong></td>
+        <td>Software Requirements Specification (IEEE Std 830-1998 format).</td>
+      </tr>
+      <tr>
+        <td>Architecture</td>
+        <td><strong>API</strong></td>
+        <td>Application Programming Interface for data interchange via JSON/HTTPS.</td>
+      </tr>
+      <tr>
+        <td>Security</td>
+        <td><strong>JWT / RBAC</strong></td>
+        <td>JSON Web Token for stateless authorization; Role-Based Access Control (Admin, Manager, Staff).</td>
+      </tr>
+      <tr>
+        <td>Database</td>
+        <td><strong>CRUD</strong></td>
+        <td>Create, Read, Update, Delete basic data manipulation operations via JPA/Hibernate.</td>
+      </tr>
+      <tr>
+        <td>Network</td>
+        <td><strong>REST</strong></td>
+        <td>Representational State Transfer stateless software architectural style.</td>
+      </tr>
+      <tr>
+        <td>Project Specific</td>
+        <td><strong>SKU</strong></td>
+        <td>Stock Keeping Unit &mdash; unique alphanumeric product identification code.</td>
+      </tr>
+      <tr>
+        <td>Project Specific</td>
+        <td><strong>Stock In / Out</strong></td>
+        <td>Inward procurement receiving vs. outward sales dispatch operations.</td>
+      </tr>
+      <tr>
+        <td>Project Specific</td>
+        <td><strong>Inter-Warehouse Transfer</strong></td>
+        <td>Atomic transaction shifting inventory quantity from Source to Destination warehouse.</td>
+      </tr>
+      <tr>
+        <td>Project Specific</td>
+        <td><strong>Threshold Limit</strong></td>
+        <td>Minimum safety stock count triggering automated low-stock warnings.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-section-title">1.4 References</h3>
+  <ul>
+    <li>IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements Specifications.</li>
+    <li>Software Engineering (10th Edition): Ian Sommerville, Pearson Education.</li>
+    <li>Spring Boot 3.x Official Documentation: VMware Tanzu / Pivotal Software.</li>
+    <li>React 18 & Vite Documentation: Meta Open Source & Vite Community.</li>
+    <li>MySQL 8.0 Reference Manual: Oracle Corporation.</li>
+    <li>RFC 7519: JSON Web Token (JWT) Standard, Internet Engineering Task Force (IETF).</li>
+  </ul>
+
+  <h3 class="sub-section-title">1.5 Document Overview</h3>
+  <p>The remainder of this SRS is partitioned into structural sections: Section 2 outlines the product perspective, target user personas, operational context, and design constraints. Section 3 itemizes detailed functional requirements organized into logical software modules. Section 4 specifies external interfaces (UI, Hardware, Software, Network). Section 5 defines non-functional attributes (Performance, Reliability, Security). Finally, Section 6 provides standard academic modeling diagrams.</p>
+
+  <div class="page-break"></div>
+
+  <!-- SECTION 2 -->
+  <h2 class="section-title">2. Overall Description</h2>
+
+  <h3 class="sub-section-title">2.1 Product Perspective</h3>
+  <p>The project is structured as a self-contained multi-tier system (comprising a presentation layer built with React 18 and Bootstrap/Lucide icons, an application/API logic tier powered by Spring Boot 3 REST APIs, and a persistent MySQL relational database backend). It interfaces with external services and clients strictly through secure, authenticated RESTful endpoints.</p>
+
+  <pre class="diagram">
++-----------------------------------------------------------------------------------+
+|                            SYSTEM CONTEXT DIAGRAM (DFD LEVEL 0)                  |
++-----------------------------------------------------------------------------------+
+|                                                                                   |
+|    +------------------+         HTTP/REST (JSON)        +--------------------+    |
+|    |   Admin User     | &lt;=============================&gt; |                    |    |
+|    +------------------+                                 |                    |    |
+|                                                         |  RETAIL INVENTORY  |    |
+|    +------------------+         JWT Authenticated       |     MANAGEMENT     |    |
+|    | Warehouse Manager| &lt;=============================&gt; |       SYSTEM       |    |
+|    +------------------+             Requests            |      (P_022)       |    |
+|                                                         |                    |    |
+|    +------------------+                                 |                    |    |
+|    | Inventory Staff  | &lt;=============================&gt; |                    |    |
+|    +------------------+                                 +---------+----------+    |
+|                                                                   |               |
+|                                                       JPA/HikariCP| JDBC (3306)   |
+|                                                                   v               |
+|                                                         +--------------------+    |
+|                                                         |  MySQL 8.0 Database|    |
+|                                                         | retail_inventory_db|    |
+|                                                         +--------------------+    |
++-----------------------------------------------------------------------------------+
+  </pre>
+
+  <h3 class="sub-section-title">2.2 User Classes and Characteristics</h3>
+  <p>The target software accommodates distinct user personas with varying access hierarchies:</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">User Role / Persona</th>
+        <th style="width: 25%;">Technical Proficiency</th>
+        <th>Core Responsibilities & Rights</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>System Administrator</strong></td>
+        <td>High (System & Security Admin)</td>
+        <td>Complete access: user and role management, warehouse creation/editing/deletion, master category setup, product catalog CRUD, global audit trail inspection, and system metrics oversight.</td>
+      </tr>
+      <tr>
+        <td><strong>Warehouse Manager</strong></td>
+        <td>Intermediate (Operations Supervisor)</td>
+        <td>Product catalog modifications, stock replenishment approval, inter-warehouse transfer authoring, low-stock threshold monitoring, and analytical report viewing.</td>
+      </tr>
+      <tr>
+        <td><strong>Inventory Staff</strong></td>
+        <td>Basic (Clerical / Floor Operator)</td>
+        <td>Routine stock-in entry, stock-out dispatches, reading product catalog and warehouse inventories, executing guided stock transfers.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-section-title">2.3 Operating Environment</h3>
+  <p>The application operates within the following software and hardware environments:</p>
+  <ul>
+    <li><strong>Client Requirements:</strong> Modern web browser (Google Chrome &gt;= v110, Mozilla Firefox &gt;= v108, Edge, Safari); minimum display resolution 1366x768 for desktop, responsive view down to 360x640 for tablet and mobile viewports.</li>
+    <li><strong>Server Runtime Environment:</strong> Operating System: Windows 10/11 or Linux (Ubuntu 22.04 LTS / Debian 12); Java Development Kit (JDK 17 LTS / JDK 21 LTS); Spring Boot 3.2.5 runtime with embedded Apache Tomcat 10.1.</li>
+    <li><strong>Database Storage Tier:</strong> MySQL 8.0 Community / Enterprise Server with HikariCP connection pooling, UTF-8 collation, and InnoDB storage engine for ACID compliance.</li>
+  </ul>
+
+  <h3 class="sub-section-title">2.4 Design and Implementation Constraints</h3>
+  <ul>
+    <li><strong>Academic Budget Constraint:</strong> Developed using 100% open-source software, free developer-tier runtime stacks, and local or containerized deployment without proprietary licensing costs.</li>
+    <li><strong>Security Compliance:</strong> Passwords stored exclusively as salted hashes using Spring Security <code>BCryptPasswordEncoder</code>; stateless session verification using signed HMAC-SHA256 JWT tokens; token expiration enforcement.</li>
+    <li><strong>Modularity Standards:</strong> Strict layered architectural pattern (Controller &rarr; Service Interface &rarr; Service Implementation &rarr; Spring Data JPA Repository &rarr; Relational Entity) to ensure complete separation of concerns and testability.</li>
+    <li><strong>Transactional Integrity:</strong> All multi-step inventory adjustments (Stock In, Stock Out, Transfer) enforced under Spring <code>@Transactional</code> to guarantee complete commit or automatic rollback upon failure.</li>
+  </ul>
+
+  <h3 class="sub-section-title">2.5 Assumptions and Dependencies</h3>
+  <ul>
+    <li><strong>Assumptions:</strong> Users have continuous LAN or Internet connectivity with minimal bandwidth of 2 Mbps; client system clocks are synchronized via NTP; warehouse staff possess basic browser navigation literacy.</li>
+    <li><strong>Dependencies:</strong> Continuous availability of local/cloud MySQL service instance; browser execution support for ECMAScript 6+ and HTML5 local storage.</li>
+  </ul>
+
+  <!-- SECTION 3 -->
+  <h2 class="section-title">3. System Features and Functional Requirements</h2>
+  <p>Requirements are categorized by functional subsystem modules with unique requirement identifiers (FR-x.x):</p>
+
+  <h3 class="sub-section-title">3.1 Module 1: Authentication and Access Governance</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">Req ID</th>
+        <th style="width: 32%;">Feature Description</th>
+        <th>Input / Validation Rule</th>
+        <th style="width: 12%;">Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>FR-1.1</strong></td>
+        <td>User Registration & Role Seeding</td>
+        <td>Username, email, raw password (&gt;=6 chars), role assignment (ADMIN, MANAGER, STAFF).</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-1.2</strong></td>
+        <td>Secure Credential Login</td>
+        <td>Username/Email + plain password; verified against stored BCrypt hash via Spring Security.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-1.3</strong></td>
+        <td>Stateless JWT Token Generation</td>
+        <td>Generates HMAC-SHA256 signed bearer token with user claims; validated on all protected endpoints.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-1.4</strong></td>
+        <td>Role-Based Access Control (RBAC)</td>
+        <td>Intercepts HTTP requests; allows public static/auth routes, restricts admin actions (warehouse editing, product deletions) to ADMIN/MANAGER.</td>
+        <td>High</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-section-title">3.2 Module 2: Core Processing & Business Operations</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">Req ID</th>
+        <th style="width: 32%;">Feature Description</th>
+        <th>Input / Validation Rule</th>
+        <th style="width: 12%;">Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>FR-2.1</strong></td>
+        <td>Product & Category Catalog Management</td>
+        <td>Create, edit, list, and delete products (Name, SKU, Price, Description, Category ID) with unique SKU validation and dynamic category bindings.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-2.2</strong></td>
+        <td>Multi-Warehouse Management</td>
+        <td>Add, update, view, and delete warehouse nodes (Name, Code, City, State, Manager, Status); includes modal-based in-place editing.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-2.3</strong></td>
+        <td>Stock Inward Movement (Stock In)</td>
+        <td>Product ID, Warehouse ID, Quantity (&gt;0), Remarks; increments warehouse inventory count and logs transaction record.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-2.4</strong></td>
+        <td>Stock Outward Dispatch (Stock Out)</td>
+        <td>Product ID, Warehouse ID, Quantity (&gt;0), Remarks; checks availability, prevents negative inventory, decrements count, and logs audit record.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-2.5</strong></td>
+        <td>Atomic Inter-Warehouse Stock Transfer</td>
+        <td>Source Warehouse, Destination Warehouse, Product ID, Transfer Quantity (&gt;0); executed atomically in single transaction.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-2.6</strong></td>
+        <td>Low-Stock Threshold Notification</td>
+        <td>Queries inventories where quantity &lt;= threshold; raises visible warning flags on dashboard and low-stock reports.</td>
+        <td>Medium</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h3 class="sub-section-title">3.3 Module 3: Reporting, Visualization & Administrative Control</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 12%;">Req ID</th>
+        <th style="width: 32%;">Feature Description</th>
+        <th>Input / Validation Rule</th>
+        <th style="width: 12%;">Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>FR-3.1</strong></td>
+        <td>Real-Time KPI Analytical Dashboard</td>
+        <td>Aggregates Total Products, Total Warehouses, Total Inventory Units, and Critical Low-Stock counts in KPI gradient cards.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-3.2</strong></td>
+        <td>Graphical Stock Distribution Charts</td>
+        <td>Renders Chart.js visual charts: Bar chart (warehouse-wise volume distribution) and Pie chart (healthy vs. low-stock ratio).</td>
+        <td>Medium</td>
+      </tr>
+      <tr>
+        <td><strong>FR-3.3</strong></td>
+        <td>Immutable Stock Movement Audit Trail</td>
+        <td>Chronological audit logs recording Transaction ID, SKU, Warehouse, Type (STOCK_IN, STOCK_OUT, TRANSFER), Qty delta, user, and timestamp.</td>
+        <td>High</td>
+      </tr>
+      <tr>
+        <td><strong>FR-3.4</strong></td>
+        <td>Search, Filtering, and Reset</td>
+        <td>Real-time text search across product names and SKUs; inventory filter toggle for critical stock items.</td>
+        <td>Medium</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 4 -->
+  <h2 class="section-title">4. External Interface Requirements</h2>
+
+  <h3 class="sub-section-title">4.1 User Interfaces (UI)</h3>
+  <p>The interface follows modern UX usability best practices utilizing a responsive React 18 single-page application styled with customized Bootstrap components, dark slate sidebar navigation, and Lucide vector iconography:</p>
+  <ul>
+    <li><strong>(1) Authentication & User Session Modal:</strong> Clean modal login interface capturing credentials with instant validation feedback and role badges.</li>
+    <li><strong>(2) Master Dashboard:</strong> Top-level KPI cards with vibrant gradients, Chart.js graphical visualizations, and a recent audit trail table.</li>
+    <li><strong>(3) Warehouse & Product Management Workspaces:</strong> Grid-based cards with in-place Edit and Delete triggers; modal forms with dynamic drop-downs and validation alerts.</li>
+    <li><strong>(4) Stock Operations Panel:</strong> Tabbed card interface for executing Stock In, Stock Out, and Inter-Warehouse Transfers with atomic feedback banners.</li>
+  </ul>
+
+  <h3 class="sub-section-title">4.2 Hardware Interfaces</h3>
+  <ul>
+    <li><strong>Standard Deployment:</strong> Standard user workstation input/output peripherals (Keyboard, Mouse, standard High-Definition display resolution &gt;= 720p).</li>
+    <li><strong>Optional Barcode / Scanner Devices:</strong> Standard USB/Bluetooth HID keyboard-wedge barcode and QR code scanners providing direct ASCII character stream inputs into SKU search fields.</li>
+  </ul>
+
+  <h3 class="sub-section-title">4.3 Software Interfaces</h3>
+  <ul>
+    <li><strong>Operating System:</strong> Windows 10/11, Ubuntu Linux 20.04/22.04 LTS, or macOS.</li>
+    <li><strong>Backend Framework:</strong> Spring Boot 3.2.5 (Java 17/21), Spring Data JPA, Hibernate ORM, Spring Security 6.</li>
+    <li><strong>Database Management System:</strong> MySQL 8.0 Community Server communicating over TCP/IP via port 3306 using HikariCP connection pool.</li>
+    <li><strong>Frontend Runtime & Bundler:</strong> React 18, Vite 5/8, Axios HTTP client, Chart.js, react-chartjs-2, Bootstrap 5.3, Lucide-React.</li>
+    <li><strong>API Documentation Interface:</strong> Springdoc OpenAPI 2.5.0 providing interactive Swagger UI at <code>/swagger-ui.html</code>.</li>
+  </ul>
+
+  <h3 class="sub-section-title">4.4 Communication Interfaces</h3>
+  <ul>
+    <li><strong>Web Traffic Protocol:</strong> HTTP/1.1 and HTTPS (TLS 1.2/1.3) over TCP port 8080 (or 443 in production).</li>
+    <li><strong>Data Serialization:</strong> Standard <code>application/json</code> with UTF-8 character encoding across all RESTful controller endpoints.</li>
+    <li><strong>Cross-Origin Resource Sharing (CORS):</strong> Pre-flight OPTIONS handling and parameterized origin validation configured within <code>SecurityConfig.java</code>.</li>
+  </ul>
+
+  <!-- SECTION 5 -->
+  <h2 class="section-title">5. Non-Functional Requirements (NFRs)</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Attribute</th>
+        <th style="width: 45%;">Target Metric / Standard</th>
+        <th>Verification & Testing Method</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>5.1 Performance</strong></td>
+        <td>Page initial bundle load latency &lt; 1.5s; API response time &lt; 250ms for inventory queries under concurrency of 50 users.</td>
+        <td>Automated performance testing via Apache JMeter and Chrome Lighthouse audits.</td>
+      </tr>
+      <tr>
+        <td><strong>5.2 Security</strong></td>
+        <td>Passwords hashed using BCrypt (cost factor 10); JWT token-based authentication; SQL injection immunity via Spring Data JPA prepared statements; CORS governance.</td>
+        <td>OWASP Top 10 compliance checks, unit tests (<code>AuthServiceTest</code>), and security role integration tests.</td>
+      </tr>
+      <tr>
+        <td><strong>5.3 Reliability & ACID Integrity</strong></td>
+        <td>Zero data inconsistency during simultaneous stock transactions; automatic rollback on failed stock transfers; 99% uptime during academic evaluation.</td>
+        <td>Mockito-based concurrency unit tests (<code>InventoryServiceTest</code>) and transactional rollback tests.</td>
+      </tr>
+      <tr>
+        <td><strong>5.4 Portability & Usability</strong></td>
+        <td>Flawless rendering across Google Chrome, Mozilla Firefox, Microsoft Edge, and Safari; clean navigation hierarchy requiring &lt;= 3 clicks to execute any warehouse operation.</td>
+        <td>Cross-browser testing and heuristic usability evaluation.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 6 -->
+  <h2 class="section-title">6. System Design and Analysis Models</h2>
+  <p>University evaluation rubrics require standard graphical analysis models illustrating the dynamic and static behavior of the application:</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width: 25%;">Diagram Type</th>
+        <th style="width: 45%;">Objective & Scope</th>
+        <th>Deliverable Format</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Use Case Diagram</strong></td>
+        <td>Maps user actors (Admin, Warehouse Manager, Inventory Staff) to discrete functional interactions (Login, Add Product, Edit Warehouse, Stock In/Out, View Reports).</td>
+        <td>Standard UML Use Case diagram with actor-association boundary tables.</td>
+      </tr>
+      <tr>
+        <td><strong>Data Flow Diagram (DFD)</strong></td>
+        <td>Illustrates information flow: Level 0 (Context Diagram) and Level 1 (Modular decomposition for Authentication, Inventory Processing, and Audit Logging).</td>
+        <td>Gane-Sarson / Yourdon & Coad notation flow charts.</td>
+      </tr>
+      <tr>
+        <td><strong>Entity-Relationship Diagram (ERD)</strong></td>
+        <td>Details all 7 database entities (<code>users</code>, <code>roles</code>, <code>categories</code>, <code>products</code>, <code>warehouses</code>, <code>inventories</code>, <code>stock_transactions</code>), relational keys, cardinalities, and normalization (3NF).</td>
+        <td>Crow's Foot notation schema with referential foreign-key mappings.</td>
+      </tr>
+      <tr>
+        <td><strong>Sequence Diagram</strong></td>
+        <td>Chronological sequence of messages between React UI, Spring Boot Controller, Inventory Service, and MySQL DB during Stock Transfer and Stock-In operations.</td>
+        <td>UML Sequence diagram detailing message exchange, validation, and commit/rollback.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 7 -->
+  <h2 class="section-title">7. Academic Review & Sign-Off</h2>
+  <p>This Software Requirements Specification document has been submitted and reviewed by the academic supervisory panel:</p>
+
+  <table class="sign-table">
+    <tr>
+      <td>
+        <strong>Project Coordinator / Guide</strong><br><br>
+        Signature: __________________<br><br>
+        Date: __________________
+      </td>
+      <td>
+        <strong>Internal Examiner</strong><br><br>
+        Signature: __________________<br><br>
+        Date: __________________
+      </td>
+      <td>
+        <strong>Head of Department (HOD)</strong><br><br>
+        Signature: __________________<br><br>
+        Date: __________________
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
